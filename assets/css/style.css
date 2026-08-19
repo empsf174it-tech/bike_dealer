@@ -7,6 +7,7 @@
    1. Design Tokens
    -------------------------------------------------------------------------- */
 :root {
+    color-scheme: light;
     /* Brand */
     --color-primary:        #E01E37;   /* Racing crimson — actions only */
     --color-primary-hover:  #C01126;
@@ -73,6 +74,7 @@
 }
 
 [data-theme="dark"] {
+    color-scheme: dark;
     --color-bg:             #08090A;
     --color-bg-deep:        #050506;
     --color-surface:        #101214;
@@ -639,6 +641,8 @@ p { text-wrap: pretty; }
     z-index: 2;
     max-width: 900px;
     color: #F4F3F0;
+    text-align: center;
+    margin-inline: auto;
 }
 
 .hero-content .eyebrow { color: var(--color-accent); }
@@ -655,6 +659,7 @@ p { text-wrap: pretty; }
     color: rgba(244, 243, 240, .80);
     margin-bottom: var(--sp-4);
     max-width: 50ch;
+    margin-inline: auto;
 }
 
 .hero-actions {
@@ -662,6 +667,7 @@ p { text-wrap: pretty; }
     gap: var(--sp-2);
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
 }
 
 .hero-content .btn-outline { border-color: rgba(255,255,255,.4); color: #fff; }
@@ -678,19 +684,23 @@ p { text-wrap: pretty; }
     flex-wrap: wrap;
     gap: var(--sp-4) var(--sp-5);
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    text-align: center;
 }
 
 .hero-meta-list {
     display: flex;
     flex-wrap: wrap;
     gap: var(--sp-4) var(--sp-5);
+    justify-content: center;
+    width: 100%;
 }
 
 .hero-meta-item {
     display: flex;
     flex-direction: column;
     gap: 0.15rem;
+    align-items: center;
 }
 
 .hero-meta-item strong {
@@ -1585,7 +1595,13 @@ p { text-wrap: pretty; }
 /* --------------------------------------------------------------------------
    16. Testimonials
    -------------------------------------------------------------------------- */
-.testimonial-card { padding: var(--sp-4); }
+.testimonial-card {
+    padding: var(--sp-4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
 
 .testimonial-card .quote-mark {
     font-family: var(--font-display);
@@ -1602,6 +1618,7 @@ p { text-wrap: pretty; }
     font-size: 0.9rem;
     display: flex;
     gap: 0.2rem;
+    justify-content: center;
 }
 
 .testimonial-card .quote {
@@ -1617,9 +1634,11 @@ p { text-wrap: pretty; }
 .testimonial-card .author {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 0.9rem;
     padding-top: var(--sp-3);
     border-top: 1px solid var(--color-hairline);
+    width: 100%;
 }
 
 .testimonial-card .author img {
@@ -1628,6 +1647,10 @@ p { text-wrap: pretty; }
     border-radius: 50%;
     object-fit: cover;
     border: 1px solid var(--color-border);
+}
+
+.testimonial-card .author-info {
+    text-align: left;
 }
 
 .testimonial-card .author-info strong {
@@ -1866,6 +1889,20 @@ p { text-wrap: pretty; }
     outline: none;
     border-color: var(--color-primary);
     box-shadow: 0 0 0 4px var(--color-primary-soft);
+}
+
+.form-group input::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.65;
+    transition: opacity 0.2s var(--ease);
+}
+
+.form-group input::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+[data-theme="dark"] .form-group input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
 }
 
 .error-msg {
@@ -2396,7 +2433,6 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 
     /* Nav */
     .logo { font-size: 1.05rem; }
-    .logo .logo-mark { display: none; }
     .mobile-drawer { width: min(88vw, 320px); }
 
     /* Hero */
