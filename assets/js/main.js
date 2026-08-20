@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Intersection Observer for Active Nav Links
     const sections = document.querySelectorAll('section[id], header[id="home"]');
-    const navLinks = document.querySelectorAll('.nav-links .nav-link');
+    const navLinks = document.querySelectorAll('.nav-links .nav-link, .drawer-links .nav-link');
 
     const navObserverOptions = {
         root: null,
@@ -94,11 +94,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const id = entry.target.getAttribute('id');
                 // Remove active from all
                 navLinks.forEach(link => link.classList.remove('active'));
-                // Add active to current
-                const activeLink = document.querySelector(`.nav-links .nav-link[href="#${id}"]`);
-                if (activeLink) {
-                    activeLink.classList.add('active');
-                }
+                // Add active to current links (both desktop and mobile drawer)
+                const activeLinks = document.querySelectorAll(`.nav-link[href="#${id}"]`);
+                activeLinks.forEach(link => link.classList.add('active'));
             }
         });
     }, navObserverOptions);

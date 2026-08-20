@@ -375,9 +375,12 @@ p { text-wrap: pretty; }
     height: var(--nav-height);
     z-index: 1000;
     border-bottom: 1px solid transparent;
-    background: transparent;
-    transition: background-color .5s var(--ease), border-color .5s var(--ease),
+    transition: background .5s var(--ease), border-color .5s var(--ease),
                 height .5s var(--ease);
+}
+
+.navbar:not(.scrolled) {
+    background: linear-gradient(to bottom, rgba(8, 9, 10, 0.85) 0%, rgba(8, 9, 10, 0) 100%);
 }
 
 .navbar.scrolled {
@@ -387,8 +390,8 @@ p { text-wrap: pretty; }
     border-bottom-color: var(--color-hairline);
 }
 
-[data-theme="light"] .navbar.scrolled { background-color: rgba(246, 245, 243, 0.78); }
-[data-theme="dark"]  .navbar.scrolled { background-color: rgba(8, 9, 10, 0.72); }
+[data-theme="light"] .navbar.scrolled { background: rgba(246, 245, 243, 0.82); }
+[data-theme="dark"]  .navbar.scrolled { background: rgba(8, 9, 10, 0.78); }
 
 /* Hero is dark in both themes, so un-scrolled nav text stays light */
 .navbar:not(.scrolled) .logo,
@@ -551,7 +554,11 @@ p { text-wrap: pretty; }
     transition: padding-left .4s var(--ease), color .3s var(--ease);
 }
 .drawer-links .nav-link::after { display: none; }
-.drawer-links .nav-link:hover { color: var(--color-primary); padding-left: 0.6rem; }
+.drawer-links .nav-link:hover,
+.drawer-links .nav-link.active {
+    color: var(--color-primary);
+    padding-left: 0.6rem;
+}
 
 .drawer-footer {
     padding: var(--sp-4);
